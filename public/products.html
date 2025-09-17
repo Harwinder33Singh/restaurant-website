@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bombay House - Menu & Order</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span>Bombay House</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Menu & Order</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="products-page">
+        <h1>Our Menu</h1>
+        <p class="menu-intro">Authentic North Indian cuisine made with traditional spices and the finest ingredients. Enjoy our unlimited buffet or order from our extensive menu.</p>
+
+        <!-- Category Selection -->
+        <div class="category-navigation">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">🍽️ All Items</button>
+                <button class="category-tab" data-category="APP">🥟 Appetizers</button>
+                <button class="category-tab" data-category="CURRY">🍛 Curries</button>
+                <button class="category-tab" data-category="BIRYANI">🍚 Biryani</button>
+                <button class="category-tab" data-category="TANDOOR">🍖 Tandoori</button>
+                <button class="category-tab" data-category="DESS">🍰 Desserts</button>
+                <button class="category-tab" data-category="BEV">🥤 Beverages</button>
+            </div>
+        </div>
+
+        <div id="products-container" class="products-grid">
+            <!-- Menu items will be loaded here dynamically -->
+        </div>
+
+        <div class="purchase-section">
+            <h2>Place Your Order</h2>
+            <div class="order-type">
+                <label>
+                    <input type="radio" name="orderType" value="delivery" checked> Delivery
+                </label>
+                <label>
+                    <input type="radio" name="orderType" value="pickup"> Pickup
+                </label>
+                <label>
+                    <input type="radio" name="orderType" value="dinein"> Dine In
+                </label>
+                <label>
+                    <input type="radio" name="orderType" value="buffet"> Buffet Reservation
+                </label>
+            </div>
+            
+            <form id="purchase-form">
+                <div class="form-group">
+                    <label for="product-select">Select Menu Item:</label>
+                    <select id="product-select" name="product" required>
+                        <option value="">-- Choose a Dish --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+
+                <!-- Buffet Reservation Fields (Hidden by default) -->
+                <div id="buffet-fields" class="buffet-reservation" style="display: none;">
+                    <h3 style="color: #8B4513; margin-bottom: 1rem; text-align: center;">🍽️ Buffet Reservation Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="buffet-timing">Select Timing:</label>
+                        <select id="buffet-timing" name="buffet-timing">
+                            <option value="">-- Choose your preferred time --</option>
+                            <option value="11:00 AM">11:00 AM - 12:00 PM</option>
+                            <option value="12:00 PM">12:00 PM - 1:00 PM</option>
+                            <option value="1:00 PM">1:00 PM - 2:00 PM</option>
+                            <option value="2:00 PM">2:00 PM - 3:00 PM</option>
+                            <option value="5:00 PM">5:00 PM - 6:00 PM</option>
+                            <option value="6:00 PM">6:00 PM - 7:00 PM</option>
+                            <option value="7:00 PM">7:00 PM - 8:00 PM</option>
+                            <option value="8:00 PM">8:00 PM - 9:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buffet-people">Number of People:</label>
+                        <input type="number" id="buffet-people" name="buffet-people" min="1" max="20" value="1" placeholder="Enter number of people">
+                    </div>
+
+                    <div class="buffet-info">
+                        <p style="text-align: center; color: #8B4513; font-weight: bold; margin: 1rem 0;">
+                            🍽️ Buffet Price: $17.95 per person
+                        </p>
+                        <div id="buffet-total" style="text-align: center; font-size: 1.2rem; color: #D2691E; font-weight: bold; margin: 1rem 0;">
+                            Total: $17.95
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="special-instructions">Special Instructions (Optional):</label>
+                    <textarea id="special-instructions" rows="2" placeholder="e.g., No onions, extra cheese, allergies..."></textarea>
+                </div>
+
+                <button type="button" onclick="addToCart()" class="btn btn-primary">Add to Order</button>
+            </form>
+
+            <div id="cart" class="cart-section">
+                <h3>Your Order</h3>
+                <div id="cart-items"></div>
+                <div id="cart-total"></div>
+                <div id="order-actions" style="display: none;">
+                    <button onclick="clearCart()" class="btn btn-secondary">Clear Order</button>
+                    <button onclick="checkout()" class="btn btn-primary">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bombay House. All rights reserved. | Open Daily: 11:00 AM - 10:00 PM</p>
+    </footer>
+
+    <script src="../assets/js/products.js"></script>
+</body>
+</html>
