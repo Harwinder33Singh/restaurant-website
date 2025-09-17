@@ -18,8 +18,7 @@ techhub-electronics/
 │   └── images/           # Image assets
 │       └── logo.png      # Restaurant logo
 ├── sql/                   # Database files
-│   ├── database_setup.sql # Database schema
-│   └── add_images.sql    # Sample data
+│   └── database_setup.sql # Database schema
 ├── node_modules/          # NPM dependencies
 ├── server.js             # Node.js server
 ├── package.json          # Project dependencies
@@ -63,7 +62,7 @@ techhub-electronics/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd techhub-electronics
+   cd RESTAURANT-WEBSITE
    ```
 
 2. **Install dependencies**
